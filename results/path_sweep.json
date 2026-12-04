@@ -1,0 +1,141 @@
+{
+  "precision": "fp32",
+  "repeats": 5,
+  "bandwidth_kbps": 512.0,
+  "latency_ms": 2.0,
+  "recompute_faster_first_n": 8,
+  "sweep": [
+    {
+      "n_rows": 8,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 1554,
+          "target_peak_accounted_bytes": 20352,
+          "transfer_wait_model_sec": 0.004964019775390625,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 7.488089613616467e-05,
+          "total_target_time_sec": 0.00503890067152679
+        },
+        "recompute": {
+          "wire_bytes": 1042,
+          "target_peak_accounted_bytes": 21376,
+          "transfer_wait_model_sec": 0.003987457275390625,
+          "target_stage1_sec": 3.223493695259094e-05,
+          "target_stage2_sec": 6.200885400176048e-05,
+          "total_target_time_sec": 0.0040817010663449765
+        }
+      },
+      "recompute_faster": true
+    },
+    {
+      "n_rows": 16,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 3091,
+          "target_peak_accounted_bytes": 21888,
+          "transfer_wait_model_sec": 0.007895614624023438,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 0.00012102094478905201,
+          "total_target_time_sec": 0.00801663556881249
+        },
+        "recompute": {
+          "wire_bytes": 2067,
+          "target_peak_accounted_bytes": 23936,
+          "transfer_wait_model_sec": 0.0059424896240234375,
+          "target_stage1_sec": 7.767393253743649e-05,
+          "target_stage2_sec": 4.6214088797569275e-05,
+          "total_target_time_sec": 0.006066377645358443
+        }
+      },
+      "recompute_faster": true
+    },
+    {
+      "n_rows": 32,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 6163,
+          "target_peak_accounted_bytes": 24960,
+          "transfer_wait_model_sec": 0.013754989624023438,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 0.00013549299910664558,
+          "total_target_time_sec": 0.013890482623130083
+        },
+        "recompute": {
+          "wire_bytes": 4115,
+          "target_peak_accounted_bytes": 29056,
+          "transfer_wait_model_sec": 0.009848739624023438,
+          "target_stage1_sec": 9.690714068710804e-05,
+          "target_stage2_sec": 0.00010643014684319496,
+          "total_target_time_sec": 0.01005207691155374
+        }
+      },
+      "recompute_faster": true
+    },
+    {
+      "n_rows": 64,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 12307,
+          "target_peak_accounted_bytes": 31104,
+          "transfer_wait_model_sec": 0.02547373962402344,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 0.00012242584489285946,
+          "total_target_time_sec": 0.0255961654689163
+        },
+        "recompute": {
+          "wire_bytes": 8211,
+          "target_peak_accounted_bytes": 39296,
+          "transfer_wait_model_sec": 0.01766123962402344,
+          "target_stage1_sec": 0.00014023296535015106,
+          "target_stage2_sec": 8.361414074897766e-05,
+          "total_target_time_sec": 0.017885086730122568
+        }
+      },
+      "recompute_faster": true
+    },
+    {
+      "n_rows": 128,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 24596,
+          "target_peak_accounted_bytes": 43392,
+          "transfer_wait_model_sec": 0.04891314697265625,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 0.00012066704221069813,
+          "total_target_time_sec": 0.04903381401486695
+        },
+        "recompute": {
+          "wire_bytes": 16404,
+          "target_peak_accounted_bytes": 59776,
+          "transfer_wait_model_sec": 0.03328814697265625,
+          "target_stage1_sec": 0.00013034511357545853,
+          "target_stage2_sec": 0.0001020338386297226,
+          "total_target_time_sec": 0.03352052592486143
+        }
+      },
+      "recompute_faster": true
+    },
+    {
+      "n_rows": 256,
+      "paths": {
+        "transfer": {
+          "wire_bytes": 49172,
+          "target_peak_accounted_bytes": 67968,
+          "transfer_wait_model_sec": 0.09578814697265625,
+          "target_stage1_sec": 0.0,
+          "target_stage2_sec": 0.0001936920452862978,
+          "total_target_time_sec": 0.09598183901794255
+        },
+        "recompute": {
+          "wire_bytes": 32788,
+          "target_peak_accounted_bytes": 100736,
+          "transfer_wait_model_sec": 0.06453814697265625,
+          "target_stage1_sec": 0.00013739080168306828,
+          "target_stage2_sec": 0.00017409096471965313,
+          "total_target_time_sec": 0.06484962873905897
+        }
+      },
+      "recompute_faster": true
+    }
+  ]
+}

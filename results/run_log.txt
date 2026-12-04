@@ -1,0 +1,46 @@
+可用阶段2后端： ['numpy', 'torch', 'purepy']
+模型参数总量：7072 个；边端常驻 15.4KB（fp32 基准），目标端常驻 12.2KB（fp32 基准）
+
+请求         | N      | 精度    | 计划        | 最终        | 回退     | 后端      | 正确    | maxErr    | 线字节        | 模型等待       | 墙钟等待       | 边端s1      | 目标s1      | 目标s2      | 目标峰值(核算)      | RSS增量      | 额度余量       
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+tiny#0     | 4      | fp32  | transfer  | transfer  |        | numpy   | ✓     | 1.79e-07  | 786B       | 3.499ms    | 0.022ms    | 1.237ms   | 0.000ms   | 0.393ms   | 19.1KB        | 256.0KB    | 91.4KB     
+small#0    | 16     | fp16  | transfer  | recompute | 是      | torch   | ✓     | 0.00e+00  | 1.8KB      | 7.472ms    | 0.035ms    | 0.445ms   | 0.355ms   | 0.190ms   | 20.9KB        | 0B         | 89.6KB     
+medium#0   | 64     | fp32  | transfer  | transfer  |        | purepy  | ✓     | 2.38e-07  | 12.0KB     | 25.474ms   | 0.024ms    | 0.083ms   | 0.000ms   | 11.548ms  | 30.4KB        | 640.0KB    | 77.6KB     
+large#0    | 128    | fp16  | transfer  | transfer  |        | numpy   | ✓     | 0.00e+00  | 12.0KB     | 25.476ms   | 0.028ms    | 1.582ms   | 0.000ms   | 0.765ms   | 30.4KB        | 0B         | 65.6KB     
+xlarge#0   | 256    | fp32  | transfer  | transfer  |        | torch   | ✓     | 3.58e-07  | 48.0KB     | 95.788ms   | 0.064ms    | 0.580ms   | 0.000ms   | 2.084ms   | 66.4KB        | 512.0KB    | 17.6KB     
+tiny#1     | 4      | fp16  | transfer  | recompute | 是      | purepy  | ✓     | 0.00e+00  | 475B       | 4.906ms    | 0.025ms    | 0.120ms   | 0.081ms   | 1.902ms   | 19.0KB        | 0B         | 17.1KB     
+small#1    | 16     | fp32  | transfer  | transfer  |        | numpy   | ✓     | 2.98e-07  | 3.0KB      | 7.896ms    | 0.012ms    | 0.032ms   | 0.000ms   | 0.080ms   | 21.4KB        | 0B         | 14.1KB     
+medium#1   | 64     | fp16  | transfer  | transfer  |        | torch   | ✓     | 0.00e+00  | 6.0KB      | 13.755ms   | 0.012ms    | 0.774ms   | 0.000ms   | 0.231ms   | 24.4KB        | 0B         | 8.1KB      
+large#1    | 128    | fp32  | recompute | recompute |        | purepy  | ✓     | 3.58e-07  | 16.0KB     | 33.288ms   | 0.014ms    | 0.049ms   | 0.277ms   | 24.314ms  | 58.4KB        | 384.0KB    | 0B         
+xlarge#1   | 256    | fp16  | recompute | recompute |        | numpy   | ✓     | 0.00e+00  | 16.0KB     | 33.288ms   | 0.021ms    | 3.088ms   | 3.156ms   | 1.537ms   | 58.4KB        | 0B         | 0B         
+
+===== 按最终路径汇总（均值）=====
+
+[transfer] n=6
+  线字节                      均值     13.6KB   中位/最大见 JSON
+  目标端峰值内存(核算)              均值     32.0KB   中位/最大见 JSON
+  目标端RSS增量                 均值    234.7KB   中位/最大见 JSON
+  传输等待(模型)                 均值   28.648ms   中位/最大见 JSON
+  目标端阶段1耗时                 均值    0.000ms   中位/最大见 JSON
+  目标端阶段2耗时                 均值    2.517ms   中位/最大见 JSON
+  目标端总耗时(含等待)              均值   31.165ms   中位/最大见 JSON
+
+[recompute] n=4
+  线字节                      均值      8.6KB   中位/最大见 JSON
+  目标端峰值内存(核算)              均值     39.2KB   中位/最大见 JSON
+  目标端RSS增量                 均值     96.0KB   中位/最大见 JSON
+  传输等待(模型)                 均值   19.739ms   中位/最大见 JSON
+  目标端阶段1耗时                 均值    0.967ms   中位/最大见 JSON
+  目标端阶段2耗时                 均值    6.986ms   中位/最大见 JSON
+  目标端总耗时(含等待)              均值   27.692ms   中位/最大见 JSON
+
+===== 按后端汇总 =====
+  numpy   请求数=4  阶段2均耗时=0.694ms  全部正确=True
+  purepy  请求数=3  阶段2均耗时=12.588ms  全部正确=True
+  torch   请求数=3  阶段2均耗时=0.835ms  全部正确=True
+
+正确性：10/10 与同精度基线一致；半途失败回退 2 次
+  rid=1 (small#0): 传输半途失败，截断帧被拒收，回退为目标端重算
+  rid=5 (tiny#1): 传输半途失败，截断帧被拒收，回退为目标端重算
+
+明细已写入 results/experiment_results.json

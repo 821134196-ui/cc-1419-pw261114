@@ -1,0 +1,4 @@
+numpy>=2.0
+psutil>=7.0
+torch>=2.2  # CPU 构建即可：pip install torch --index-url https://download.pytorch.org/whl/cpu
+matplotlib>=3.8
